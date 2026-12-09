@@ -18,7 +18,7 @@ def get_tarefas():
 
     try: 
         rows = connection.execute(
-            'SELECT id, titulo, completa, criacao FROM tarefas'
+            'SELECT id, titulo, completa, datetime(criacao, "localtime") AS criacao FROM tarefas'
         ).fetchall()
         
         tarefas = [
@@ -26,7 +26,7 @@ def get_tarefas():
                 'id': row['id'],
                 'titulo': row['titulo'],
                 'completa': bool(row['completa']),
-                'criada': row['criada']
+                'criacao': row['criacao']
             }
         for row in rows
         ]
@@ -36,7 +36,7 @@ def get_tarefas():
 
 
 @app.route('/api/tarefas', methods=['POST'])
-def set_tarefas(titulo):
+def set_tarefas():
     data = request.get_json(silent=True) or {}
     titulo = data.get('titulo')
 
