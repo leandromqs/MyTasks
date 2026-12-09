@@ -7,9 +7,33 @@ CORS(app, resources={
     r'/api/*': {'origens':'http://localhost:5173'}
     })
 
-@app.route('/api')
-def teste():
-    return '<h1>Teste</h1>'
+# Adição de novas tarefas 'POST'
+# Visualização de  tarefas 'GET'
+# Atualixação detarefas 'PATCH'
+# Deleção de tarefas de tarefas 'DELETE'
+
+@app.route('/api/tasks', methods=['GET'])
+def get_tasks():
+    connection = get_connection()
+
+    try: 
+        rows = connection.execute(
+            'SELECT id, titulo, completa, criacao FROM tarefas'
+        ).fetchall()
+        
+        tarefas = [
+            {
+                'id': row['id'],
+                'titulo': row['titulo'],
+                'completa': bool(row['completa']),
+                'criada': row['criada']
+            }
+        for row in rows
+        ]
+        return jsonify(tarefas)
+    finally:
+        connection.close()
+
 
 if __name__ == '__main__':
     init_db()
