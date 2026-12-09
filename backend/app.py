@@ -12,8 +12,8 @@ CORS(app, resources={
 # Atualixação detarefas 'PATCH'
 # Deleção de tarefas de tarefas 'DELETE'
 
-@app.route('/api/tasks', methods=['GET'])
-def get_tasks():
+@app.route('/api/tarefas', methods=['GET'])
+def get_tarefas():
     connection = get_connection()
 
     try: 
@@ -34,6 +34,34 @@ def get_tasks():
     finally:
         connection.close()
 
+
+@app.route('/api/tarefas', methods=['POST'])
+def set_tarefas(titulo):
+    data = request.get_json(silent=True) or {}
+    titulo = data.get('titulo')
+
+    if not isinstance (titulo, str) or not titulo.strip():
+        return jsonify({'Error':'Titulo inválido.'}), 400
+
+    connection = get_connection()
+
+    try:
+        cursor = connection.execute(
+            'INSERT INTO tarefas (titulo) VALUES (?)',
+            (titulo.strip(),)
+        )
+
+        connection.commit()
+
+        return jsonify(
+            {
+                'id': cursor.lastrowid,
+                'tittulo': titulo.strip(),
+                'completa': False
+            }
+        ), 200
+    finally:
+        connection.close()
 
 if __name__ == '__main__':
     init_db()
