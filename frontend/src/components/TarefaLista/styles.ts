@@ -1,11 +1,21 @@
 import styled from "styled-components";
 
-export const ListaContainer = styled.div`
-  display: flex;
+export const ListaContainer = styled.ul`
+  /* display: flex;
+  flex-direction: column; */
   align-items: center;
-  flex-direction: column;
-  max-width: 700px;
-  background-color: #666666;
-  padding: 32px;
+  background-color: #1b1b1b;
+  padding: 16px;
   border-radius: 8px;
+  margin: auto;
+  max-height: 300px;
+  overflow-y: scroll;
+  &::-webkit-scrollbar{
+  }
+`
+
+export const Titulo = styled.h1`
+  margin-bottom: 24px;
+  text-align: center;
+  text-transform: uppercase;
 `
