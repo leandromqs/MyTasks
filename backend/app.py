@@ -7,8 +7,6 @@ CORS(app, resources={
     r'/api/*': {'origens':'http://localhost:5173'}
     })
 
-# Atualixação de tarefas 'PATCH'
-# Deleção de tarefas de tarefas 'DELETE'
 
 @app.route('/api/tarefas', methods=['GET'])
 def get_tarefas():
