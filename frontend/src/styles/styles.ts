@@ -24,3 +24,47 @@ export const Container = styled.div`
   padding: 40px 0;
   margin: 0 auto;
 `
+
+export const TarefasContainer = styled.div`
+  width: 100%;
+  background-color: ${variaveis.bgSuasTask};
+  padding: 16px;
+  border-radius: 16px;
+`
+
+export const Titulo = styled.h2`
+  font-size: 18px;
+  font-weight: 600;
+  color: #fff;
+`
+
+export const ItemContainer = styled.li`
+  display: flex;
+  justify-content: space-between;
+  background-color: #313131;
+  border: 1px solid #444444;
+  margin: 8px 0;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  h3 {
+    margin-right: 16px;
+    font-weight: 400;
+    color: ${variaveis.branco};
+  }
+
+  input {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 18px;
+    height: 18px;
+    place-content: center;
+    border-radius: 50%;
+    background-color: ${variaveis.branco};
+    cursor: pointer;
+
+    &:hover {
+      border: 1px solid ${variaveis.azul};
+    }
+  }
+`

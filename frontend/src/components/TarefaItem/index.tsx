@@ -1,9 +1,9 @@
-import { ItemContainer } from "./styles"
+import { ItemContainer } from '../../styles/styles'
 
 const TarefaItem = () => {
-  return(
+  return (
     <ItemContainer>
-      <h3>Estudar como fazer 100k em dois dias</h3>
+      <h3>Pesquisar como sonegar imposto</h3>
       <input type="radio" />
     </ItemContainer>
   )

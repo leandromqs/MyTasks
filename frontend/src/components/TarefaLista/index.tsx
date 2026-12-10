@@ -1,17 +1,17 @@
+import { TarefasContainer, Titulo } from '../../styles/styles'
 import TarefaItem from '../TarefaItem'
-// import { ListaContainer, Titulo } from './styles'
 
 const TarefaLista = () => {
   return (
-    <div>
-      <h2>Suas tarefas</h2>
+    <TarefasContainer>
+      <Titulo>Suas tarefas</Titulo>
       <ul>
         <TarefaItem />
         <TarefaItem />
         <TarefaItem />
         <TarefaItem />
       </ul>
-    </div>
+    </TarefasContainer>
   )
 }
 
