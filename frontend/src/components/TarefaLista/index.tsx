@@ -1,23 +1,17 @@
-import TarefaItem from "../TarefaItem"
-import { ListaContainer, Titulo } from "./styles"
+import TarefaItem from '../TarefaItem'
+// import { ListaContainer, Titulo } from './styles'
 
-const TarefaLista = () =>{
-  return(
-    <>
-    <Titulo>Gerenciador de Tarefas</Titulo>
-    <>
-      <ListaContainer>
+const TarefaLista = () => {
+  return (
+    <div>
+      <h2>Suas tarefas</h2>
+      <ul>
         <TarefaItem />
         <TarefaItem />
         <TarefaItem />
         <TarefaItem />
-        <TarefaItem />
-        <TarefaItem />
-        <TarefaItem />
-        <TarefaItem />
-      </ListaContainer>
-    </>
-    </>
+      </ul>
+    </div>
   )
 }
 

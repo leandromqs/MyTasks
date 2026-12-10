@@ -1,11 +1,16 @@
-import TarefaLista from "./components/TarefaLista"
-import { GlobalStyle } from "./styles/styles"
+import HeaderForm from './components/HeaderForm'
+import TarefaLista from './components/TarefaLista'
+import { GlobalStyle } from './styles/styles'
+import { Container } from './styles/styles'
 
 function App() {
-  return(
+  return (
     <>
-      <GlobalStyle/>
-      <TarefaLista/>
+      <GlobalStyle />
+      <Container>
+        <HeaderForm />
+        <TarefaLista />
+      </Container>
     </>
   )
 }
