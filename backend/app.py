@@ -7,9 +7,7 @@ CORS(app, resources={
     r'/api/*': {'origens':'http://localhost:5173'}
     })
 
-# Adição de novas tarefas 'POST'
-# Visualização de  tarefas 'GET'
-# Atualixação detarefas 'PATCH'
+# Atualixação de tarefas 'PATCH'
 # Deleção de tarefas de tarefas 'DELETE'
 
 @app.route('/api/tarefas', methods=['GET'])
@@ -60,6 +58,60 @@ def set_tarefas():
                 'completa': False
             }
         ), 200
+    finally:
+        connection.close()
+
+@app.route('/api/tarefas/<int:id>', methods=['PATCH'])
+def update_tarefa(id):
+    data = request.get_json(silent=True)
+
+    if not isinstance (data, dict):
+        return jsonify({'Error':'Corpo inválido'}), 400
+
+    completa = data.get('completa')
+
+    if not isinstance (completa, bool):
+        return jsonify({'Error':'Valor de conclusão inválido'}), 400
+    
+    connection = get_connection()
+
+    try:
+        cursor = connection.execute(
+            'UPDATE tarefas SET completa = ? WHERE id = ?',
+            (completa, id,)
+        )
+
+        connection.commit()
+
+        if cursor.rowcount == 0:
+            return jsonify({'Error':'Não foi possível atualizar tarefa'}), 400
+
+        return jsonify({
+            'id': id,
+            'completa': completa
+        })
+    finally:
+        connection.close()
+
+@app.route('/api/tarefas/<int:id>', methods=['DELETE'])
+def delete_tarefa(id):
+    connection = get_connection()
+
+    try:
+        cursor = connection.execute(
+            'DELETE FROM tarefas WHERE id = ?',
+            (id,)
+        )
+
+        connection.commit()
+
+        if cursor.rowcount == 0:
+            return jsonify({'Error':'Não foi possível detetar tarfea'})
+
+        return jsonify({
+            'menssage': 'Tarefa deletada com sucesso'
+        })
+
     finally:
         connection.close()
 
