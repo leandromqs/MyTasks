@@ -1,10 +1,12 @@
-
+import TarefaLista from "./components/TarefaLista"
+import { GlobalStyle } from "./styles/styles"
 
 function App() {
   return(
-    <main>
-      <h1>teste</h1>
-    </main>
+    <>
+      <GlobalStyle/>
+      <TarefaLista/>
+    </>
   )
 }
 
