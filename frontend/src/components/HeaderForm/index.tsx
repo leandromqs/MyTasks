@@ -7,12 +7,7 @@ const HeaderForm = () => {
       <h1>
         <img src={logo} alt="My Taks" />
       </h1>
-      <FormInput
-        type="text"
-        name=""
-        id=""
-        placeholder="Adicione uma tarefa..."
-      />
+      <FormInput type="text" placeholder="Adicione uma tarefa..." />
       <FormButton>Adicionar +</FormButton>
     </HeaderContainer>
   )

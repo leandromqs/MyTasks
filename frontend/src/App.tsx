@@ -1,6 +1,11 @@
 import { useState, useEffect } from 'react'
 import type { Tarefa } from './types/TarefaType'
-import { getTarefas } from './services/TarefasService'
+import {
+  getTarefas,
+  createTarefa,
+  updateTarefa,
+  deleteTarefa
+} from './services/TarefasService'
 
 import HeaderForm from './components/HeaderForm'
 import TarefaLista from './components/TarefaLista'
@@ -33,7 +38,6 @@ function App() {
 
   return (
     <>
-      {console.log(trueTarefas)}
       <GlobalStyle />
       <Container>
         <HeaderForm />
