@@ -27,7 +27,7 @@ export const ItemContainer = styled.li`
     cursor: pointer;
 
     &:hover {
-      border: 1px solid ${variaveis.azul};
+      background-color: color-mix(${variaveis.azul}, white 10%);
     }
   }
 `

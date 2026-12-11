@@ -37,8 +37,8 @@ function App() {
       <GlobalStyle />
       <Container>
         <HeaderForm />
-        <TarefaLista titulo="Suas Tarefas" tarefas={trueTarefas} />
-        <TarefaLista titulo="Concluídas" tarefas={falseTarefas} />
+        <TarefaLista titulo="Suas Tarefas" tarefas={falseTarefas} />
+        <TarefaLista titulo="Concluídas" tarefas={trueTarefas} />
       </Container>
     </>
   )
