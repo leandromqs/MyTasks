@@ -8,6 +8,5 @@ export async function getTarefas(): Promise<Tarefa[]> {
   if (!response.ok) {
     throw new Error('Erro ao buscar tarefas')
   }
-
   return response.json()
 }

@@ -12,7 +12,9 @@ const TarefaLista = ({ tarefas, titulo }: Props) => {
     <TarefasContainer>
       <Titulo>{titulo}</Titulo>
       <ul>
-        <TarefaItem></TarefaItem>
+        {tarefas?.map((tarefa) => (
+          <TarefaItem key={tarefa.id}>{tarefa.titulo}</TarefaItem>
+        ))}
       </ul>
     </TarefasContainer>
   )

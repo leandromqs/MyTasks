@@ -8,14 +8,16 @@ import { GlobalStyle } from './styles/styles'
 import { Container } from './styles/styles'
 
 function App() {
-  const [tarefas, setTarefas] = useState<Tarefa[]>([])
+  const [falseTarefas, setFalseTarefas] = useState<Tarefa[]>([])
+  const [trueTarefas, setTrueTarefas] = useState<Tarefa[]>([])
   const [error, setError] = useState('')
   const [estaCarregando, setEstaCarregando] = useState(true)
 
   async function carregarTarefas() {
     try {
       const dados = await getTarefas()
-      setTarefas(dados)
+      setFalseTarefas(dados.filter((tarefa) => tarefa.completa === false))
+      setTrueTarefas(dados.filter((tarefa) => tarefa.completa === true))
       setError('')
     } catch {
       setError('Não foi possível recuperar dados')
@@ -31,11 +33,12 @@ function App() {
 
   return (
     <>
+      {console.log(trueTarefas)}
       <GlobalStyle />
       <Container>
         <HeaderForm />
-        <TarefaLista titulo="Suas Tarefas" tarefas={tarefas} />
-        <TarefaLista titulo="Concluídas" tarefas={tarefas} />
+        <TarefaLista titulo="Suas Tarefas" tarefas={trueTarefas} />
+        <TarefaLista titulo="Concluídas" tarefas={falseTarefas} />
       </Container>
     </>
   )
