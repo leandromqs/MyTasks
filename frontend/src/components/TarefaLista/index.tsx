@@ -1,15 +1,17 @@
 import { TarefasContainer, Titulo } from '../../styles/styles'
+import type { Tarefa } from '../../types/TarefaType'
 import TarefaItem from '../TarefaItem'
 
-const TarefaLista = () => {
+type Props = {
+  tarefas?: Tarefa[]
+  titulo: string
+}
+
+const TarefaLista = ({ tarefas, titulo }: Props) => {
   return (
     <TarefasContainer>
-      <Titulo>Suas tarefas</Titulo>
-      <ul>
-        <TarefaItem />
-        <TarefaItem />
-        <TarefaItem />
-      </ul>
+      <Titulo>{titulo}</Titulo>
+      <ul></ul>
     </TarefasContainer>
   )
 }
