@@ -1,10 +1,17 @@
-import { ItemContainer } from '../../styles/styles'
+import { ItemContainer, ButtonItem, ButtonContainer } from './styles'
+
+type Props = {
+  titulo: string
+}
 
 const TarefaItem = () => {
   return (
     <ItemContainer>
-      <h3>Pesquisar como sonegar imposto</h3>
-      <input type="radio" />
+      <ButtonContainer>
+        <input type="radio" />
+        <h3>Pesquisar como sonegar imposto</h3>
+      </ButtonContainer>
+      <ButtonItem>Exluir</ButtonItem>
     </ItemContainer>
   )
 }

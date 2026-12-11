@@ -1,4 +1,4 @@
-import { TarefasContainer, Titulo } from '../../styles/styles'
+import { TarefasContainer, Titulo } from './styles'
 import type { Tarefa } from '../../types/TarefaType'
 import TarefaItem from '../TarefaItem'
 
@@ -11,7 +11,9 @@ const TarefaLista = ({ tarefas, titulo }: Props) => {
   return (
     <TarefasContainer>
       <Titulo>{titulo}</Titulo>
-      <ul></ul>
+      <ul>
+        <TarefaItem></TarefaItem>
+      </ul>
     </TarefasContainer>
   )
 }
