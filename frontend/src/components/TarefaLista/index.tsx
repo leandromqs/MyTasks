@@ -9,7 +9,6 @@ const TarefaLista = () => {
         <TarefaItem />
         <TarefaItem />
         <TarefaItem />
-        <TarefaItem />
       </ul>
     </TarefasContainer>
   )

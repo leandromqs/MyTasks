@@ -5,7 +5,6 @@ export const HeaderContainer = styled.div`
   display: flex;
   justify-content: space-between;
   width: 100%;
-  margin-bottom: 24px;
   h1 {
     display: flex;
     img {
@@ -20,8 +19,13 @@ export const FormInput = styled.input`
   border-radius: 80px;
   border: none;
   background-color: ${variaveis.bgInput};
+  color: ${variaveis.branco};
+
   &::placeholder {
     color: #c5c5c5;
+  }
+  &:hover {
+    background-color: color-mix(${variaveis.bgInput}, white 05%);
   }
   &:focus {
     outline: 2px solid ${variaveis.azul};
@@ -35,4 +39,11 @@ export const FormButton = styled.button`
   border-radius: 80px;
   font-weight: 700;
   padding: 8px 24px;
+  cursor: pointer;
+  transition: 0.4s ease-in-out;
+
+  &:hover {
+    background-color: color-mix(${variaveis.azul}, white 10%);
+    transform: scale(1.05);
+  }
 `
