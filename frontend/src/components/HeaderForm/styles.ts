@@ -3,18 +3,25 @@ import variaveis from '../../styles/variaveis'
 
 export const HeaderContainer = styled.div`
   display: flex;
-  justify-content: space-between;
   width: 100%;
+  justify-content: space-between;
   h1 {
     display: flex;
     img {
       width: 140px;
+      margin-right: 60px;
     }
   }
 `
 
+export const Form = styled.form`
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+`
+
 export const FormInput = styled.input`
-  width: 64%;
+  width: 74%;
   padding: 8px;
   border-radius: 80px;
   border: none;

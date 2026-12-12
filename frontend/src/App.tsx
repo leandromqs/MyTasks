@@ -2,10 +2,10 @@ import { useState, useEffect } from 'react'
 import type { Tarefa } from './types/TarefaType'
 import {
   getTarefas,
-  createTarefa,
   updateTarefa,
   deleteTarefa
 } from './services/TarefasService'
+import { useTitulo } from './context/TituloContext'
 
 import HeaderForm from './components/HeaderForm'
 import TarefaLista from './components/TarefaLista'

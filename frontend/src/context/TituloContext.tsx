@@ -1,4 +1,4 @@
-import { createContext, useState } from 'react'
+import { createContext, useState, useContext } from 'react'
 
 type TituloContextProps = {
   titulo: string
@@ -25,4 +25,8 @@ export const TituloProvider = ({ children }: TituloContextProviderProps) => {
   )
 }
 
-export default TituloContext
+// eslint-disable-next-line react-refresh/only-export-components
+export const useTitulo = () => {
+  const contexto = useContext(TituloContext)
+  return contexto
+}
