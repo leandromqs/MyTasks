@@ -16,7 +16,7 @@ const HeaderForm = () => {
       <h1>
         <img src={logo} alt="My Taks" />
       </h1>
-      <Form>
+      <Form onSubmit={submitTarefa}>
         <FormInput
           type="text"
           placeholder="Adicione uma tarefa..."
