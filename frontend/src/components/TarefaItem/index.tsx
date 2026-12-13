@@ -5,9 +5,10 @@ type Props = {
   tarefa: Tarefa
   children: string
   onToggle: (id: number, completa: boolean) => Promise<void>
+  onDelete: (id: number) => Promise<void>
 }
 
-const TarefaItem = ({ children, tarefa, onToggle }: Props) => {
+const TarefaItem = ({ children, tarefa, onToggle, onDelete }: Props) => {
   return (
     <ItemContainer>
       <ButtonContainer>
@@ -17,7 +18,7 @@ const TarefaItem = ({ children, tarefa, onToggle }: Props) => {
         />
         <h3>{children}</h3>
       </ButtonContainer>
-      <ButtonItem>Exluir</ButtonItem>
+      <ButtonItem onClick={() => onDelete(tarefa.id)}>Exluir</ButtonItem>
     </ItemContainer>
   )
 }

@@ -35,6 +35,7 @@ function App() {
     try {
       await createTarefa(titulo)
       await carregarTarefas()
+      setError('')
     } catch {
       setError('Não foi possível cadastrar a tarefa')
       throw new Error('Erro ao cadastrar a tarefa')
@@ -45,8 +46,21 @@ function App() {
     try {
       await updateTarefa(id, completa)
       await carregarTarefas()
+      setError('')
     } catch {
+      setError('Erro ao atualizar a tarefa')
       throw new Error('Erro ao atualizar a tarefa')
+    }
+  }
+
+  async function handleDelete(id: number) {
+    try {
+      await deleteTarefa(id)
+      await carregarTarefas()
+      setError('')
+    } catch {
+      setError('Erro ao deletar a tarefa')
+      throw new Error('Erro ao deletar a tarefa')
     }
   }
 
@@ -64,11 +78,13 @@ function App() {
           titulo="Suas Tarefas"
           tarefas={falseTarefas}
           onToggle={handleToggle}
+          onDelete={handleDelete}
         />
         <TarefaLista
           titulo="Concluídas"
           tarefas={trueTarefas}
           onToggle={handleToggle}
+          onDelete={handleDelete}
         />
       </Container>
     </>

@@ -44,7 +44,7 @@ export async function updateTarefa(
 
 export async function deleteTarefa(id: number): Promise<void> {
   const response = await fetch(`${API_URL}/tarefas/${id}`, {
-    method: 'DELETTE'
+    method: 'DELETE'
   })
 
   if (!response.ok) {

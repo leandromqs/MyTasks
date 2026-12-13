@@ -6,15 +6,21 @@ type Props = {
   tarefas?: Tarefa[]
   titulo: string
   onToggle: (id: number, completa: boolean) => Promise<void>
+  onDelete: (id: number) => Promise<void>
 }
 
-const TarefaLista = ({ tarefas, titulo, onToggle }: Props) => {
+const TarefaLista = ({ tarefas, titulo, onToggle, onDelete }: Props) => {
   return (
     <TarefasContainer>
       <Titulo>{titulo}</Titulo>
       <ul>
         {tarefas?.map((tarefa) => (
-          <TarefaItem key={tarefa.id} onToggle={onToggle} tarefa={tarefa}>
+          <TarefaItem
+            key={tarefa.id}
+            onToggle={onToggle}
+            onDelete={onDelete}
+            tarefa={tarefa}
+          >
             {tarefa.titulo}
           </TarefaItem>
         ))}
