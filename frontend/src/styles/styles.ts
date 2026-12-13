@@ -11,7 +11,7 @@ export const GlobalStyle = createGlobalStyle`
 }
 
 body{
-  color: #f4f4f4;
+  color: ${variaveis.branco};
   background-color: ${variaveis.bg};
   min-height: 100vh;
 }
@@ -23,4 +23,9 @@ export const Container = styled.div`
   flex-direction: column;
   padding: 24px;
   margin: 0 auto;
+`
+export const Carregando = styled.h2`
+  font-size: 16px;
+  text-align: center;
+  margin-top: 20%;
 `

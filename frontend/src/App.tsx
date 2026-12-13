@@ -9,7 +9,7 @@ import {
 
 import HeaderForm from './components/HeaderForm'
 import TarefaLista from './components/TarefaLista'
-import { GlobalStyle } from './styles/styles'
+import { Carregando, GlobalStyle } from './styles/styles'
 import { Container } from './styles/styles'
 
 function App() {
@@ -74,18 +74,24 @@ function App() {
       <GlobalStyle />
       <Container>
         <HeaderForm onSubmit={handleCreate} />
-        <TarefaLista
-          titulo="Suas Tarefas"
-          tarefas={falseTarefas}
-          onToggle={handleToggle}
-          onDelete={handleDelete}
-        />
-        <TarefaLista
-          titulo="Concluídas"
-          tarefas={trueTarefas}
-          onToggle={handleToggle}
-          onDelete={handleDelete}
-        />
+        {estaCarregando ? (
+          <Carregando>Carregando suas tarefas...</Carregando>
+        ) : (
+          <div>
+            <TarefaLista
+              titulo="Suas Tarefas"
+              tarefas={falseTarefas}
+              onToggle={handleToggle}
+              onDelete={handleDelete}
+            />
+            <TarefaLista
+              titulo="Concluídas"
+              tarefas={trueTarefas}
+              onToggle={handleToggle}
+              onDelete={handleDelete}
+            />
+          </div>
+        )}
       </Container>
     </>
   )

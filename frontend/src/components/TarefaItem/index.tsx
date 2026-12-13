@@ -24,7 +24,7 @@ const TarefaItem = ({ children, tarefa, onToggle, onDelete }: Props) => {
         />
         <h3>{children}</h3>
       </ButtonContainer>
-      <ButtonItem onClick={() => onDelete(tarefa.id)}>Exluir</ButtonItem>
+      <ButtonItem onClick={() => onDelete(tarefa.id)}>Excluir</ButtonItem>
     </ItemContainer>
   )
 }
