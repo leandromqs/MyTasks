@@ -2,10 +2,10 @@ import { useState, useEffect } from 'react'
 import type { Tarefa } from './types/TarefaType'
 import {
   getTarefas,
+  createTarefa,
   updateTarefa,
   deleteTarefa
 } from './services/TarefasService'
-import { useTitulo } from './context/TituloContext'
 
 import HeaderForm from './components/HeaderForm'
 import TarefaLista from './components/TarefaLista'
@@ -31,6 +31,25 @@ function App() {
     }
   }
 
+  async function handleCreate(titulo: string) {
+    try {
+      await createTarefa(titulo)
+      await carregarTarefas()
+    } catch {
+      setError('Não foi possível cadastrar a tarefa')
+      throw new Error('Erro ao cadastrar a tarefa')
+    }
+  }
+
+  async function handleToggle(id: number, completa: boolean) {
+    try {
+      await updateTarefa(id, completa)
+      await carregarTarefas()
+    } catch {
+      throw new Error('Erro ao atualizar a tarefa')
+    }
+  }
+
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect
     carregarTarefas()
@@ -40,9 +59,17 @@ function App() {
     <>
       <GlobalStyle />
       <Container>
-        <HeaderForm />
-        <TarefaLista titulo="Suas Tarefas" tarefas={falseTarefas} />
-        <TarefaLista titulo="Concluídas" tarefas={trueTarefas} />
+        <HeaderForm onSubmit={handleCreate} />
+        <TarefaLista
+          titulo="Suas Tarefas"
+          tarefas={falseTarefas}
+          onToggle={handleToggle}
+        />
+        <TarefaLista
+          titulo="Concluídas"
+          tarefas={trueTarefas}
+          onToggle={handleToggle}
+        />
       </Container>
     </>
   )

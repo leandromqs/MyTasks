@@ -5,15 +5,18 @@ import TarefaItem from '../TarefaItem'
 type Props = {
   tarefas?: Tarefa[]
   titulo: string
+  onToggle: (id: number, completa: boolean) => Promise<void>
 }
 
-const TarefaLista = ({ tarefas, titulo }: Props) => {
+const TarefaLista = ({ tarefas, titulo, onToggle }: Props) => {
   return (
     <TarefasContainer>
       <Titulo>{titulo}</Titulo>
       <ul>
         {tarefas?.map((tarefa) => (
-          <TarefaItem key={tarefa.id}>{tarefa.titulo}</TarefaItem>
+          <TarefaItem key={tarefa.id} onToggle={onToggle} tarefa={tarefa}>
+            {tarefa.titulo}
+          </TarefaItem>
         ))}
       </ul>
     </TarefasContainer>

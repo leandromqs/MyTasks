@@ -1,16 +1,22 @@
 import { useState, type SubmitEvent } from 'react'
-import { createTarefa } from '../../services/TarefasService'
+
 import logo from '../../assets/logo.svg'
 import { HeaderContainer, Form, FormInput, FormButton } from './styles'
 
-const HeaderForm = () => {
+type Props = {
+  onSubmit: (titulo: string) => Promise<void>
+}
+
+const HeaderForm = ({ onSubmit }: Props) => {
   const [titulo, setTitulo] = useState('')
 
-  function submitTarefa(event: SubmitEvent<HTMLFormElement>) {
+  async function submitTarefa(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault()
-    createTarefa(titulo)
+    if (!titulo.trim()) return
+    await onSubmit(titulo.trim())
     setTitulo('')
   }
+
   return (
     <HeaderContainer>
       <h1>
