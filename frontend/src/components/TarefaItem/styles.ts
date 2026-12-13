@@ -1,6 +1,10 @@
 import styled from 'styled-components'
 import variaveis from '../../styles/variaveis'
 
+type Props = {
+  isCompleta: boolean
+}
+
 export const ItemContainer = styled.li`
   display: flex;
   justify-content: space-between;
@@ -14,21 +18,6 @@ export const ItemContainer = styled.li`
     margin-right: 16px;
     font-weight: 400;
     color: ${variaveis.branco};
-  }
-
-  input {
-    appearance: none;
-    -webkit-appearance: none;
-    width: 18px;
-    height: 18px;
-    place-content: center;
-    border-radius: 50%;
-    background-color: ${variaveis.branco};
-    cursor: pointer;
-
-    &:hover {
-      background-color: color-mix(${variaveis.azul}, white 10%);
-    }
   }
 `
 
@@ -50,5 +39,20 @@ export const ButtonItem = styled.button`
   &:hover {
     background-color: color-mix(${variaveis.branco}, black 10%);
     color: ${variaveis.tarefaContainer};
+  }
+`
+
+export const InputRadio = styled.input<Props>`
+  appearance: none;
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  place-content: center;
+  border-radius: 50%;
+  background-color: ${({ isCompleta }) => (isCompleta ? variaveis.azul : variaveis.branco)};
+  cursor: pointer;
+
+  &:hover {
+    background-color: color-mix(${variaveis.azul}, white 10%);
   }
 `

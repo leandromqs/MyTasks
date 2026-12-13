@@ -1,5 +1,10 @@
 import type { Tarefa } from '../../types/TarefaType'
-import { ItemContainer, ButtonItem, ButtonContainer } from './styles'
+import {
+  ItemContainer,
+  ButtonItem,
+  ButtonContainer,
+  InputRadio
+} from './styles'
 
 type Props = {
   tarefa: Tarefa
@@ -12,9 +17,10 @@ const TarefaItem = ({ children, tarefa, onToggle, onDelete }: Props) => {
   return (
     <ItemContainer>
       <ButtonContainer>
-        <input
+        <InputRadio
           type="radio"
           onClick={() => onToggle(tarefa.id, !tarefa.completa)}
+          isCompleta={tarefa.completa}
         />
         <h3>{children}</h3>
       </ButtonContainer>
