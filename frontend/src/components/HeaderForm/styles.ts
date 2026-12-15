@@ -12,12 +12,30 @@ export const HeaderContainer = styled.div`
       margin-right: 60px;
     }
   }
+
+  @media (max-width: 768px) {
+    display: block;
+    align-items: center;
+    margin: 0 auto;
+    h1 {
+      justify-content: center;
+      margin-bottom: 24px;
+      img {
+        width: 140px;
+        margin-right: 0;
+      }
+    }
+  }
 `
 
 export const Form = styled.form`
   display: flex;
   width: 100%;
   justify-content: space-between;
+
+  @media (max-width: 768px) {
+    gap: 16px;
+  }
 `
 
 export const FormInput = styled.input`
@@ -37,6 +55,10 @@ export const FormInput = styled.input`
   &:focus {
     outline: 2px solid ${variaveis.azul};
   }
+
+  @media (max-width: 768px) {
+    width: 64%;
+  }
 `
 
 export const FormButton = styled.button`
@@ -52,5 +74,9 @@ export const FormButton = styled.button`
   &:hover {
     background-color: color-mix(${variaveis.azul}, white 10%);
     transform: scale(1.05);
+  }
+
+  @media (max-width: 768px) {
+    padding: 4px 16px;
   }
 `

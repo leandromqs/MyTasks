@@ -14,8 +14,11 @@ export const ItemContainer = styled.li`
   padding: 6px 8px;
   border-radius: 8px;
   font-size: 12px;
+  width: 100%;
+
   h3 {
-    margin-right: 16px;
+    overflow-wrap: anywhere;
+    margin-right: 8px;
     font-weight: 400;
     color: ${variaveis.branco};
   }
@@ -51,6 +54,7 @@ export const InputRadio = styled.input<Props>`
   border-radius: 50%;
   background-color: ${({ isCompleta }) => (isCompleta ? variaveis.azul : variaveis.branco)};
   cursor: pointer;
+  flex-shrink: 0;
 
   &:hover {
     background-color: color-mix(${variaveis.azul}, white 10%);
