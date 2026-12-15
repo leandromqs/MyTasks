@@ -1,6 +1,6 @@
 import type { Tarefa } from '../types/TarefaType'
 
-const API_URL = 'http://192.168.1.54:5000/api'
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api'
 
 export async function getTarefas(): Promise<Tarefa[]> {
   const response = await fetch(`${API_URL}/tarefas`)

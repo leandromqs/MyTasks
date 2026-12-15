@@ -4,7 +4,7 @@ from database import get_connection, init_db
 
 app = Flask(__name__)
 CORS(app, resources={
-    r'/api/*': {'origens':'http://localhost:5173'}
+    r'/api/*': {'origins': ['http://localhost:5173', 'http://127.0.0.1:5173']}
     })
 
 
@@ -52,7 +52,7 @@ def set_tarefas():
         return jsonify(
             {
                 'id': cursor.lastrowid,
-                'tittulo': titulo.strip(),
+                'titulo': titulo.strip(),
                 'completa': False
             }
         ), 200
@@ -104,10 +104,10 @@ def delete_tarefa(id):
         connection.commit()
 
         if cursor.rowcount == 0:
-            return jsonify({'Error':'Não foi possível detetar tarfea'})
+            return jsonify({'Error':'Não foi possível deletar tarefa'}), 404
 
         return jsonify({
-            'menssage': 'Tarefa deletada com sucesso'
+            'message': 'Tarefa deletada com sucesso'
         })
 
     finally:
