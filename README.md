@@ -1,3 +1,6 @@
+![visão desktop](frontend/src/assets/screenshots/desktop.png)
+![visão mobile](frontend/src/assets/screenshots/mobile.png)
+
 # MyTask
 
 Aplicação **Full Stack** de gerenciamento de tarefas diárias, desenvolvida para organizar pendências e acompanhar entregas concluídas em uma interface moderna, responsiva e intuitiva.
@@ -14,19 +17,21 @@ O **MyTask** foi criado para oferecer um fluxo simples e direto de produtividade
 - Visualizar tarefas pendentes e concluídas em listas separadas
 - Marcar ou desmarcar tarefas como concluídas com atualização em tempo real no banco
 - Excluir tarefas que não são mais necessárias
-- Interface com tema escuro (*dark mode*) e layout responsivo para desktop e dispositivos móveis
+- Interface com tema escuro (_dark mode_) e layout responsivo para desktop e dispositivos móveis
 
 ---
 
 ## Tecnologias Utilizadas
 
 ### Frontend
+
 - **React 19** + **TypeScript**
 - **Vite** (com suporte a React Compiler via Babel)
 - **Styled Components** (estilização baseada em componentes e tema global)
 - **ESLint** & **Prettier** (padronização e qualidade de código)
 
 ### Backend
+
 - **Python** + **Flask**
 - **Flask-CORS** (comunicação entre frontend e API)
 - **SQLite** (banco de dados leve em arquivo local, criado automaticamente na inicialização)
@@ -64,12 +69,12 @@ MyTask/
 
 Base URL padrão local: `http://localhost:5000/api`
 
-| Método | Rota | Descrição | Corpo (JSON) |
-| :--- | :--- | :--- | :--- |
-| `GET` | `/tarefas` | Lista todas as tarefas cadastradas | — |
-| `POST` | `/tarefas` | Cria uma nova tarefa | `{ "titulo": "Estudar Flask" }` |
-| `PATCH` | `/tarefas/<id>` | Atualiza o status de conclusão da tarefa | `{ "completa": true }` |
-| `DELETE` | `/tarefas/<id>` | Remove uma tarefa pelo ID | — |
+| Método   | Rota            | Descrição                                | Corpo (JSON)                    |
+| :------- | :-------------- | :--------------------------------------- | :------------------------------ |
+| `GET`    | `/tarefas`      | Lista todas as tarefas cadastradas       | —                               |
+| `POST`   | `/tarefas`      | Cria uma nova tarefa                     | `{ "titulo": "Estudar Flask" }` |
+| `PATCH`  | `/tarefas/<id>` | Atualiza o status de conclusão da tarefa | `{ "completa": true }`          |
+| `DELETE` | `/tarefas/<id>` | Remove uma tarefa pelo ID                | —                               |
 
 ---
 
@@ -78,6 +83,7 @@ Base URL padrão local: `http://localhost:5000/api`
 ### Pré-requisitos
 
 Certifique-se de ter instalado em sua máquina:
+
 - [Git](https://git-scm.com/)
 - [Python 3.10+](https://www.python.org/downloads/) (com `pip`)
 - [Node.js 18+](https://nodejs.org/) (com `npm`)
@@ -104,18 +110,21 @@ cd backend
 Crie e ative um ambiente virtual Python:
 
 **Windows (PowerShell):**
+
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 ```
 
 **Windows (CMD):**
+
 ```cmd
 python -m venv .venv
 .venv\Scripts\activate.bat
 ```
 
 **Linux / macOS:**
+
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
