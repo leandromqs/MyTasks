@@ -1,13 +1,11 @@
-![visão desktop](frontend/src/assets/screenshots/desktop.png)
-![visão mobile](frontend/src/assets/screenshots/mobile.png)
-
 # MyTask
 
 Aplicação **Full Stack** de gerenciamento de tarefas diárias, desenvolvida para organizar pendências e acompanhar entregas concluídas em uma interface moderna, responsiva e intuitiva.
 
 Projeto estruturado com **separação entre frontend e backend**, consumindo uma API REST própria com persistência em banco de dados relacional SQLite.
 
----
+![visão desktop](frontend/src/assets/screenshots/desktop.png)
+![visão mobile](frontend/src/assets/screenshots/mobile.png)
 
 ## Sobre o Projeto
 
