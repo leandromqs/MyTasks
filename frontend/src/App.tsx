@@ -74,6 +74,9 @@ function App() {
       <GlobalStyle />
       <Container>
         <HeaderForm onSubmit={handleCreate} />
+
+        {error && <Carregando>{error}</Carregando>}
+
         {estaCarregando ? (
           <Carregando>Carregando suas tarefas...</Carregando>
         ) : (
